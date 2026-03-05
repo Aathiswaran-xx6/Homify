@@ -1,0 +1,8 @@
+{
+  "/_not-found/page": "app/_not-found/page.js",
+  "/login/page": "app/login/page.js",
+  "/home/page": "app/home/page.js",
+  "/bookings/history/page": "app/bookings/history/page.js",
+  "/bookings/upcoming/page": "app/bookings/upcoming/page.js",
+  "/bookings/closed/page": "app/bookings/closed/page.js"
+}
