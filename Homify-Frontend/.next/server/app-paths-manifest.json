@@ -1,8 +1,11 @@
 {
-  "/_not-found/page": "app/_not-found/page.js",
-  "/login/page": "app/login/page.js",
-  "/home/page": "app/home/page.js",
   "/bookings/history/page": "app/bookings/history/page.js",
+  "/home/page": "app/home/page.js",
+  "/owner/properties/page": "app/owner/properties/page.js",
+  "/login/page": "app/login/page.js",
+  "/owner/properties/add/page": "app/owner/properties/add/page.js",
+  "/owner/requests/page": "app/owner/requests/page.js",
+  "/owner/properties/update/page": "app/owner/properties/update/page.js",
   "/bookings/upcoming/page": "app/bookings/upcoming/page.js",
   "/bookings/closed/page": "app/bookings/closed/page.js"
 }

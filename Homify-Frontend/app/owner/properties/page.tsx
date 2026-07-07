@@ -61,9 +61,29 @@ export default function OwnerPropertiesPage() {
         searchText={searchText}
         onSearchChange={setSearchText}
       >
-        {loading ? <p className="muted">Loading your properties...</p> : null}
-        {error ? <p className="error">{error}</p> : null}
-        {!loading && !error ? <PropertyGrid title="My Properties" properties={filtered} /> : null}
+        <div className="mb-8">
+          <h1 className="text-3xl font-extrabold text-gray-900 tracking-tight">My Properties</h1>
+          <p className="mt-2 text-sm text-gray-500">
+            View and manage your property listings.
+          </p>
+        </div>
+
+        {error && (
+          <div className="mb-6 bg-red-50 border-l-4 border-red-500 p-4 rounded-md shadow-sm">
+            <div className="flex items-center">
+              <p className="text-sm font-medium text-red-800">{error}</p>
+            </div>
+          </div>
+        )}
+
+        {loading ? (
+          <div className="flex justify-center items-center h-64">
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600"></div>
+            <span className="ml-3 text-lg font-medium text-gray-600">Loading your properties...</span>
+          </div>
+        ) : (
+          !error && <PropertyGrid title="" properties={filtered} />
+        )}
       </DashboardShell>
     </AuthGuard>
   );

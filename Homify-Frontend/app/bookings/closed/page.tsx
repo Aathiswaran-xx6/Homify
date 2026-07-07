@@ -14,9 +14,12 @@ export default function ClosedBookingsPage() {
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [error, setError] = useState("");
 
+  const [loading, setLoading] = useState(true);
+
   useEffect(() => {
     const load = async () => {
       try {
+        setLoading(true);
         const token = getToken();
         if (!token) {
           throw new Error("Missing token");
@@ -32,6 +35,8 @@ export default function ClosedBookingsPage() {
         setBookings(data);
       } catch (err) {
         setError(err instanceof Error ? err.message : "Failed to load bookings");
+      } finally {
+        setLoading(false);
       }
     };
 
@@ -67,8 +72,29 @@ export default function ClosedBookingsPage() {
         searchText={searchText}
         onSearchChange={setSearchText}
       >
-        {error ? <p className="error">{error}</p> : null}
-        <BookingGrid title="Closed Bookings" bookings={filtered} />
+        <div className="mb-8">
+          <h1 className="text-3xl font-extrabold text-gray-900 tracking-tight">Closed Bookings</h1>
+          <p className="mt-2 text-sm text-gray-500">
+            View your past and cancelled bookings.
+          </p>
+        </div>
+
+        {error && (
+          <div className="mb-6 bg-red-50 border-l-4 border-red-500 p-4 rounded-md shadow-sm">
+            <div className="flex items-center">
+              <p className="text-sm font-medium text-red-800">{error}</p>
+            </div>
+          </div>
+        )}
+
+        {loading ? (
+          <div className="flex justify-center items-center h-64">
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600"></div>
+            <span className="ml-3 text-lg font-medium text-gray-600">Loading bookings...</span>
+          </div>
+        ) : (
+          <BookingGrid title="" bookings={filtered} />
+        )}
       </DashboardShell>
     </AuthGuard>
   );

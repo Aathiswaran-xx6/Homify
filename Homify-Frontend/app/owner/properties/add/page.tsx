@@ -14,7 +14,7 @@ export default function AddPropertyPage() {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [location, setLocation] = useState("");
-  const [pricePerMonth, setPricePerMonth] = useState("");
+  const [pricePerDay, setPricePerMonth] = useState("");
   const [available, setAvailable] = useState(true);
 
   const [loading, setLoading] = useState(false);
@@ -47,7 +47,7 @@ export default function AddPropertyPage() {
           title,
           description,
           location,
-          pricePerMonth: Number(pricePerMonth),
+          pricePerDay: Number(pricePerDay),
           available,
         },
         token
@@ -74,13 +74,14 @@ export default function AddPropertyPage() {
         searchText={searchText}
         onSearchChange={setSearchText}
       >
-        <section className="card" style={{ maxWidth: 600 }}>
-          <h2 className="section-title">Add Property</h2>
-          {error ? <p className="error">{error}</p> : null}
-          {success ? <p className="success">{success}</p> : null}
+        <div className="form-centered-container">
+          <section className="form-card">
+            <h2 className="section-title">Add Property</h2>
+            {error ? <p className="error">{error}</p> : null}
+            {success ? <p className="success">{success}</p> : null}
 
-          <form onSubmit={onSubmit} className="inline-form">
-            <div className="field">
+            <form onSubmit={onSubmit} className="inline-form">
+              <div className="field">
               <label htmlFor="title">Title</label>
               <input id="title" value={title} onChange={(event) => setTitle(event.target.value)} required />
             </div>
@@ -106,11 +107,11 @@ export default function AddPropertyPage() {
             </div>
 
             <div className="field">
-              <label htmlFor="price">Price Per Month</label>
+              <label htmlFor="price">price per day</label>
               <input
                 id="price"
                 type="number"
-                value={pricePerMonth}
+                value={pricePerDay}
                 onChange={(event) => setPricePerMonth(event.target.value)}
                 required
               />
@@ -133,6 +134,7 @@ export default function AddPropertyPage() {
             </button>
           </form>
         </section>
+        </div>
       </DashboardShell>
     </AuthGuard>
   );

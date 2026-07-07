@@ -27,7 +27,7 @@ export interface Property {
   title: string;
   description: string;
   location: string;
-  pricePerMonth: number;
+  pricePerDay: number;
   ownerId: number;
   available: boolean;
 }
@@ -36,11 +36,14 @@ export interface PropertyPayload {
   title: string;
   description: string;
   location: string;
-  pricePerMonth: number;
+  pricePerDay: number;
   available: boolean;
 }
 
 export interface Booking {
+  guestName?: string;
+  guestPhone?: string;
+  totalPrice?: number;
   bookingId: number;
   userId: number;
   propertyId: number;
@@ -48,4 +51,13 @@ export interface Booking {
   checkOutDate: string;
   status: string;
   createdAt: string;
+}
+
+
+export interface BookingPayload {
+  propertyId: number;
+  guestName: string;
+  guestPhone: string;
+  checkInDate: string;
+  checkOutDate: string;
 }

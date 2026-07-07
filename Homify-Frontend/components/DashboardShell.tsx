@@ -32,6 +32,7 @@ export default function DashboardShell({
         { label: "My Properties", href: "/owner/properties" },
         { label: "Add Property", href: "/owner/properties/add" },
         { label: "Update Property", href: "/owner/properties/update" },
+        { label: "Book Requests", href: "/owner/requests" },
       ];
     }
 
@@ -48,11 +49,7 @@ export default function DashboardShell({
   };
 
   return (
-    <div
-      className="dashboard-shell"
-      onMouseLeave={() => setSidebarOpen(false)}
-      onMouseEnter={() => setSidebarOpen(true)}
-    >
+    <div className="dashboard-shell">
       <aside className={`sidebar ${sidebarOpen ? "" : "closed"}`}>
         {sidebarOpen && (
           <>
@@ -76,7 +73,12 @@ export default function DashboardShell({
             ☰ Menu
           </button>
 
-          <h1 className="title">HOMIFY</h1>
+          <Link
+            href={role === "OWNER" ? "/owner/properties" : "/home"}
+            style={{ textDecoration: "none", color: "inherit" }}
+          >
+            <h1 className="title">HOMIFY</h1>
+          </Link>
 
           <div className="account">
             <button className="account-btn" onClick={() => setShowAccount((prev) => !prev)}>

@@ -19,7 +19,7 @@ export default function UpdatePropertyPage() {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [location, setLocation] = useState("");
-  const [pricePerMonth, setPricePerMonth] = useState("");
+  const [pricePerDay, setPricePerMonth] = useState("");
   const [available, setAvailable] = useState(true);
 
   useEffect(() => {
@@ -59,7 +59,7 @@ export default function UpdatePropertyPage() {
     setTitle(selectedProperty.title);
     setDescription(selectedProperty.description);
     setLocation(selectedProperty.location);
-    setPricePerMonth(String(selectedProperty.pricePerMonth));
+    setPricePerMonth(String(selectedProperty.pricePerDay));
     setAvailable(selectedProperty.available);
   }, [selectedProperty]);
 
@@ -86,7 +86,7 @@ export default function UpdatePropertyPage() {
           title,
           description,
           location,
-          pricePerMonth: Number(pricePerMonth),
+          pricePerDay: Number(pricePerDay),
           available,
         },
         token
@@ -170,11 +170,11 @@ export default function UpdatePropertyPage() {
             </div>
 
             <div className="field">
-              <label htmlFor="price">Price Per Month</label>
+              <label htmlFor="price">price per day</label>
               <input
                 id="price"
                 type="number"
-                value={pricePerMonth}
+                value={pricePerDay}
                 onChange={(event) => setPricePerMonth(event.target.value)}
                 required
               />
